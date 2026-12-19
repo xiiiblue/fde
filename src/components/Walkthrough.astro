@@ -3,7 +3,7 @@ const steps = [
   {
     id: 'step-1',
     num: '01',
-    short: '拆清业务对象',
+    short: '理清对象',
     title: '先对齐“到底在数什么”，再谈指标和报表',
     paragraphs: [
       '现场同事常问：“系统大屏明明显示单灯在线率 100%，为什么巡查发现路面上黑了一排灯？”如果直接拿旧操作手册喂给大模型，AI 只会机械复述定义，根本解不开矛盾。',
@@ -15,7 +15,7 @@ const steps = [
   {
     id: 'step-2',
     num: '02',
-    short: '源码反向核证',
+    short: '核对源码',
     title: '不轻信口头传说，直接从运行代码与元数据找事实',
     paragraphs: [
       '运行十年的业务系统里，历史文档往往滞后甚至相互矛盾：有人说亮灯率分母是全量灯数，有人说要扣掉维修排除名单，还有人说无巡测的灯默认算灭。',
@@ -27,7 +27,7 @@ const steps = [
   {
     id: 'step-3',
     num: '03',
-    short: '一源多端分发',
+    short: '多端分发',
     title: '一份 Git 源稿，同时供给知识站、群机器人与工作台',
     paragraphs: [
       '业务口径理顺之后，最怕“文档发群一份、知识库传一份、机器人再改一份”，两周后三处说法各执一词。',
@@ -39,7 +39,7 @@ const steps = [
   {
     id: 'step-4',
     num: '04',
-    short: '脚本与权限控边',
+    short: '限定权限',
     title: '大模型管理解与表达，确定性脚本管复算与防越界',
     paragraphs: [
       '让大模型自己心算跨夜时长、电流死区或动态拼装几十张历史分表的 SQL，迟早会在边界条件上出错；把所有数据权限一股脑开放给所有岗位，又会触发越权风险。',
@@ -51,7 +51,7 @@ const steps = [
   {
     id: 'step-5',
     num: '05',
-    short: '可读性与回归验收',
+    short: '回归验收',
     title: '既要过 60 题防错门禁，更要让一线业务员一眼读懂',
     paragraphs: [
       '第一版按工程思维写出来的知识库，往往能通过机器回归测试，却充满了“非当前态抑制”“同刻同口径电参”这类晦涩长句，一线业务员点开两分钟就想关掉。',
@@ -74,7 +74,7 @@ const steps = [
         aria-controls={'panel-' + step.id}
         tabindex={i === 0 ? '0' : '-1'}
       >
-        <small>步骤 {step.num}</small>
+        <small>{step.num}</small>
         <strong>{step.short}</strong>
       </button>
     ))}
@@ -94,11 +94,11 @@ const steps = [
       </div>
       <div class="wt-box">
         <div class="wt-meta-card">
-          <h4>这一步沉淀什么工程产物</h4>
+          <h4>产出</h4>
           <p>{step.output}</p>
         </div>
         <div class="wt-meta-card boundary">
-          <h4>这一步必须守住的红线</h4>
+          <h4>注意事项</h4>
           <p>{step.boundary}</p>
         </div>
       </div>

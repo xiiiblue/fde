@@ -64,18 +64,17 @@
 
 .prose {
   background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius-lg); padding: 32px 36px; box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg); padding: 36px; box-shadow: 0 8px 32px rgb(8 68 62 / 5%);
 }
 .prose h1 {
   margin: 0 0 16px; font-size: clamp(25px, 3vw, 32px);
-  line-height: 1.28; letter-spacing: -0.02em;
+  text-wrap: balance; line-height: 1.36; letter-spacing: -0.02em;
 }
 .prose h2 {
   margin: 34px 0 12px; padding-top: 22px; border-top: 1px solid var(--line);
   font-size: 21px; line-height: 1.35; letter-spacing: -0.01em;
-  scroll-margin-top: 84px;
 }
-.prose h3 { margin: 24px 0 8px; font-size: 17px; line-height: 1.4; scroll-margin-top: 84px; }
+.prose h3 { margin: 24px 0 8px; font-size: 17px; line-height: 1.4; }
 .prose p { margin: 0 0 14px; color: var(--ink-soft); }
 .prose ul, .prose ol { margin: 0 0 16px; padding-left: 22px; color: var(--ink-soft); }
 .prose li { margin-bottom: 6px; }
@@ -160,9 +159,13 @@
   .sidebar { grid-row: 1 / span 2; }
 }
 @media (max-width: 840px) {
-  .reader { grid-template-columns: 1fr; gap: 16px; padding-top: 20px; }
+  .reader { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 20px; }
   .sidebar, .toc, .reader-body { grid-column: 1; grid-row: auto; position: static; max-height: none; margin: 0; }
-  .prose { padding: 22px 18px; }
+  .breadcrumb { flex-wrap: wrap; gap: 4px; }
+  .prose { padding: 22px 16px; overflow-wrap: anywhere; }
+  .fde-figure { padding: 10px; overflow-x: auto; }
+  .fde-figure svg { min-width: 560px; }
+  .prose tbody td { min-width: 8em; }
   .pager { grid-template-columns: 1fr; }
   .pager a[rel="next"] { grid-column: 1; }
 }

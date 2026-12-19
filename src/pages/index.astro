@@ -5,6 +5,7 @@ import Compare from '../components/Compare.astro';
 import catalog from '../data/catalog.json';
 import '../styles/home.css';
 import ArrowRight from '@tabler/icons/outline/arrow-right.svg';
+import Bulb from '@tabler/icons/outline/bulb.svg';
 import Book from '@tabler/icons/outline/book.svg';
 
 const base = import.meta.env.BASE_URL;
@@ -16,25 +17,32 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">蜂巢工程方法论三部曲 · 业务落地</span>
-          <h1>把复杂旧业务，工程化地装进 AI 工作台</h1>
-          <p class="hero-lead">
-            <strong>HiveFDE</strong> 总结的不是大模型的原理，而是平台建好之后的最后一公里：面对运行十年、文档与代码脱节的传统行业系统，如何通过源码实证、四仓治理、一源多端分发与分层验收，交出一套真正能给一线岗位使用的 AI 业务体系。
-          </p>
+          <span class="eyebrow"><Bulb aria-hidden="true"/>前线部署工程 · HiveFDE</span>
+          <h1>把老系统的业务<br/><em>带进AI工作台</em></h1>
+          <p class="hero-lead">以路灯运维为例，学会核对业务规则、<br class="wide"/>编写查数脚本，让一线人员用AI排查故障。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href={base + 'read/field-case/'}>
-              <span>从贯穿案例读起</span><ArrowRight aria-hidden="true"/>
-            </a>
-            <a class="btn btn-secondary" href={base + 'read/overview/'}>
-              <Book aria-hidden="true"/><span>浏览全部 12 篇手册</span>
-            </a>
+            <a class="btn btn-primary" href="#walkthrough">看五步拆解<ArrowRight aria-hidden="true"/></a>
+            <a class="btn btn-secondary" href="#chapters"><Book aria-hidden="true"/>阅读手册</a>
           </div>
-          <p class="hero-note">
-            V1.0 提炼自城市基础设施照明运维的长程重构实战；全站案例已彻底脱敏，不含真实客户与内部系统细节。
-          </p>
         </div>
+        <img class="hero-art" src={base + 'field-lighting.webp'} width="1536" height="1024"
+          fetchpriority="high" alt="巡检车驶过三盏路灯，其中一盏没有亮，旁边的监控面板仍显示在线"/>
+      </div>
+    </section>
 
-        <figure class="hero-diagram">
+    <section class="section" id="walkthrough" aria-labelledby="wt-heading">
+      <div class="wrap">
+        <div class="case-heading">
+          <div>
+            <span class="case-label">五步拆解 · 脱敏案例</span>
+            <h2 id="wt-heading">在线率100%，<span>为什么一排路灯都没亮？</span></h2>
+          </div>
+          <a href={base + 'read/field-case/'}>完整案例<ArrowRight aria-hidden="true"/></a>
+        </div>
+        <Walkthrough/>
+        <details class="blueprint">
+          <summary>查看工程蓝图 · 从老系统到三端交付</summary>
+        <figure class="diagram">
           <svg viewBox="0 0 560 356" role="img" aria-label="HiveFDE 从老系统源码摸底到四仓资产与三端分发的工程蓝图">
             <defs>
               <marker id="fde-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -94,52 +102,17 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
             <text x="463" y="294" font-size="11.5" text-anchor="middle" fill="var(--muted)">按岗授权 · 只读查数</text>
             <text x="463" y="314" font-size="11.5" text-anchor="middle" fill="var(--muted)">脚本复算 · 可审计回读</text>
           </svg>
-          <figcaption>图 1：HiveFDE 业务落地总览——源码实证输入、四仓解耦治理与一源三端交付。</figcaption>
+          <figcaption>HiveFDE 业务落地总览——源码实证输入、四仓解耦治理与一源三端交付。</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="trilogy-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="trilogy-heading">它在蜂巢工程体系中的位置</h2>
-          <p>平台造出来只是第一步，持续迭代和啃下真实行业业务需要各自对应的方法论。</p>
-        </div>
-        <div class="trilogy-grid">
-          <a class="trilogy-card" href="https://www.bluexiii.com/acdl/">
-            <span class="trilogy-tag">第一环 · 造平台</span>
-            <h3>ACDL · Agent 协同研发体系</h3>
-            <p>解决“怎么用 AI 规范地设计和编写软件”，建立文档优先、代码验证与人机协同的工程秩序。</p>
-          </a>
-          <a class="trilogy-card" href="https://www.bluexiii.com/flow/">
-            <span class="trilogy-tag">第二环 · 养平台</span>
-            <h3>HiveFlow · 自动化交付流水线</h3>
-            <p>解决“怎么让用户反馈到修复交付自动衔接”，把调查、审批、开发、验证和原群回执串成闭环。</p>
-          </a>
-          <a class="trilogy-card active" href={base + 'read/overview/'}>
-            <span class="trilogy-tag">第三环 · 啃业务（本站）</span>
-            <h3>HiveFDE · 业务落地工程方法</h3>
-            <p>解决“怎么把十年遗留业务装进 AI 工作台”，把零散口头经验变成可验证、可复用、可还原的工程资产。</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="walkthrough" aria-labelledby="wt-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="wt-heading">五步拆解：在线率 100%，路面为什么黑了一排灯？</h2>
-          <p>用一条脱敏后的城市路灯运维真实困惑，点击下方步骤看 HiveFDE 如何把一个业务问题落成稳固的 AI 能力。</p>
-        </div>
-        <Walkthrough/>
+        </details>
       </div>
     </section>
 
     <section class="section" id="compare" aria-labelledby="compare-heading">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="compare-heading">为什么不能“把文档全塞进知识库”了事？</h2>
-          <p>切换五个关键维度，对比常见的粗糙接入方式与 HiveFDE 的工程化做法。</p>
+          <h2 id="compare-heading">把文档放进知识库，为什么还不够？</h2>
+          <p>从五个方面对照两种做法。</p>
         </div>
         <Compare/>
       </div>
@@ -161,8 +134,10 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
               <div class="chapter-grid">
                 {group.pages.map(page => (
                   <a class="chapter-card" href={base + 'read/' + page.slug + '/'}>
+                    <span class="chapter-num">{String(catalog.pages.indexOf(page) + 1).padStart(2, '0')}</span>
                     <strong>{page.title}</strong>
                     <span>{page.summary}</span>
+                    <ArrowRight aria-hidden="true"/>
                   </a>
                 ))}
               </div>
@@ -171,5 +146,31 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
         </div>
       </div>
     </section>
+    <section class="section" aria-labelledby="trilogy-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="trilogy-heading">蜂巢工程方法论三部曲</h2>
+          <p>HiveFDE {catalog.version}提炼自城市照明运维实践，公开案例均已脱敏。</p>
+        </div>
+        <div class="trilogy-grid">
+          <a class="trilogy-card" href="https://www.bluexiii.com/acdl/">
+            <span class="trilogy-tag">第一环 · 造平台</span>
+            <h3>ACDL · Agent 协同研发体系</h3>
+            <p>解决“怎么用 AI 规范地设计和编写软件”，建立文档优先、代码验证与人机协同的工程秩序。</p>
+          </a>
+          <a class="trilogy-card" href="https://www.bluexiii.com/flow/">
+            <span class="trilogy-tag">第二环 · 养平台</span>
+            <h3>HiveFlow · 自动化交付流水线</h3>
+            <p>解决“怎么让用户反馈到修复交付自动衔接”，把调查、审批、开发、验证和原群回执串成闭环。</p>
+          </a>
+          <a class="trilogy-card active" href={base + 'read/overview/'}>
+            <span class="trilogy-tag">第三环 · 业务落地（本站）</span>
+            <h3>HiveFDE · 业务落地工程方法</h3>
+            <p>解决“怎么把十年遗留业务装进 AI 工作台”，把零散口头经验变成可验证、可复用、可还原的工程资产。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
 </Shell>
