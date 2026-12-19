@@ -1,0 +1,159 @@
+---
+import '../styles/site.css';
+import Search from '../components/Search.astro';
+import Github from '@tabler/icons/filled/brand-github.svg';
+import External from '@tabler/icons/outline/arrow-up-right.svg';
+import Moon from '@tabler/icons/outline/moon.svg';
+import Sun from '@tabler/icons/outline/sun.svg';
+import Menu from '@tabler/icons/outline/menu-2.svg';
+import Close from '@tabler/icons/outline/x.svg';
+import Magnifier from '@tabler/icons/outline/search.svg';
+import catalog from '../data/catalog.json';
+
+const {
+  title = 'HiveFDE · 企业 AI 业务落地工程方法论',
+  description = '把复杂旧业务工程化地装进 AI 工作台。涵盖老系统源码实证、四仓解耦、一源多端分发、确定性脚本边界与真实反模式复盘。',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const repoUrl = 'https://github.com/' + catalog.repository;
+const links = [
+  ['五步拆解', '#walkthrough'],
+  ['方法对照', '#compare'],
+  ['全部章节', 'read/overview/'],
+  ['反模式清单', 'read/anti-patterns/'],
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#0f766e"/>
+    <title>{title}</title>
+    <link rel="icon" href={base + 'fde-mark.svg'} type="image/svg+xml"/>
+    <script is:inline>
+      try {
+        if (localStorage.getItem('fde-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={base}>
+          <img src={base + 'fde-mark.svg'} width="32" height="32" alt=""/>
+          <span>HiveFDE</span>
+          <span class="brand-sub">业务落地方法论</span>
+        </a>
+        <nav id="navigation" aria-label="主导航">
+          {links.map(([label, href]) => <a href={base + href}>{label}</a>)}
+        </nav>
+        <div class="tools">
+          <a class="github" href={repoUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
+            <Github aria-hidden="true"/><span>GitHub</span><External aria-hidden="true"/>
+          </a>
+          <button class="icon-button" id="open-search" aria-label="搜索手册" title="搜索手册 (⌘ / Ctrl + K)" hidden>
+            <Magnifier aria-hidden="true"/>
+          </button>
+          <button class="icon-button" id="theme" aria-label="切换明暗主题" aria-pressed="false" hidden>
+            <Moon aria-hidden="true"/><Sun aria-hidden="true"/>
+          </button>
+          <button class="icon-button" id="open-nav" aria-controls="navigation" aria-expanded="false" aria-label="主菜单" hidden>
+            <Menu aria-hidden="true"/><Close aria-hidden="true"/>
+          </button>
+        </div>
+      </div>
+    </header>
+    <Search/>
+    <slot/>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href={base}>
+              <img src={base + 'fde-mark.svg'} width="30" height="30" alt="" loading="lazy"/>
+              <span>HiveFDE</span>
+            </a>
+            <p>把复杂旧业务工程化地装进 AI 工作台。提炼自真实长程前线部署实践的公开脱敏方法论（{catalog.version}）。</p>
+          </div>
+          <nav class="footer-links" aria-label="页脚导航">
+            <div>
+              <strong>阅读入口</strong>
+              <a href={base + 'read/overview/'}>方法总览</a>
+              <a href={base + 'read/field-case/'}>贯穿案例</a>
+              <a href={base + 'read/anti-patterns/'}>六大反模式</a>
+            </div>
+            <div>
+              <strong>蜂巢三部曲</strong>
+              <a href="https://www.bluexiii.com/hive/">蜂巢平台 <External aria-hidden="true"/></a>
+              <a href="https://www.bluexiii.com/acdl/">ACDL · 研发协同 <External aria-hidden="true"/></a>
+              <a href="https://www.bluexiii.com/flow/">HiveFlow · 自动交付 <External aria-hidden="true"/></a>
+            </div>
+            <div>
+              <strong>公开源码</strong>
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer">网站源码 <External aria-hidden="true"/></a>
+              <a href={repoUrl + '/blob/main/LICENSE'} target="_blank" rel="noopener noreferrer">Apache-2.0 <External aria-hidden="true"/></a>
+              <a href={base + 'read/about/'}>脱敏与维护边界</a>
+            </div>
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <a href={repoUrl + '/blob/main/LICENSE'} target="_blank" rel="noopener noreferrer">Apache-2.0</a>
+            <a href={base + 'tabler-license.txt'}>图标许可</a>
+            <a href={base + 'read/about/'}>核对日期 {catalog.reviewedOn}</a>
+          </div>
+          <div class="footer-meta">
+            <span class="site-counter" aria-label="域名访问统计（不蒜子）" title="不蒜子按域名汇总，非 HiveFDE 独立访问量">
+              <span id="busuanzi_container_site_uv">域名访客 <strong id="busuanzi_value_site_uv"></strong></span>
+              <span id="busuanzi_container_site_pv">域名浏览 <strong id="busuanzi_value_site_pv"></strong></span>
+            </span>
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鲁ICP备18050487号-1</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const theme = document.querySelector<HTMLButtonElement>('#theme')!;
+      const nav = document.querySelector<HTMLButtonElement>('#open-nav')!;
+      const root = document.documentElement;
+      nav.hidden = theme.hidden = false;
+      theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      theme.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        try { localStorage.setItem('fde-theme', root.dataset.theme); } catch {}
+        theme.setAttribute('aria-pressed', String(dark));
+      });
+      const closeMenu = () => nav.setAttribute('aria-expanded', 'false');
+      nav.addEventListener('click', () => {
+        const open = nav.getAttribute('aria-expanded') !== 'true';
+        nav.setAttribute('aria-expanded', String(open));
+        if (open) document.querySelector<HTMLAnchorElement>('#navigation a')?.focus();
+      });
+      document.addEventListener('click', (event) => {
+        if (!nav.contains(event.target as Node)) closeMenu();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+          nav.focus();
+        }
+      });
+      document.addEventListener('focusin', (event) => {
+        if (!(event.target as Element).closest('header')) closeMenu();
+      });
+    </script>
+    <script is:inline>
+      if (location.hostname === 'www.bluexiii.com') {
+        const counter = document.createElement('script');
+        counter.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+        counter.async = true;
+        counter.referrerPolicy = 'no-referrer-when-downgrade';
+        document.body.appendChild(counter);
+      }
+    </script>
+  </body>
+</html>

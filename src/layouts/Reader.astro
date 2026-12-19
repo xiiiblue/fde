@@ -1,0 +1,94 @@
+---
+import Shell from './Shell.astro';
+import catalog from '../data/catalog.json';
+import '../styles/reader.css';
+import Book from '@tabler/icons/outline/book.svg';
+import Chevron from '@tabler/icons/outline/chevron-down.svg';
+import Left from '@tabler/icons/outline/arrow-left.svg';
+import Right from '@tabler/icons/outline/arrow-right.svg';
+import List from '@tabler/icons/outline/list.svg';
+
+const { frontmatter, headings = [] } = Astro.props;
+const b = import.meta.env.BASE_URL;
+const path = (slug: string) => b + 'read/' + slug + '/';
+const bySlug = (slug: string) => catalog.pages.find(page => page.slug === slug)!;
+const groups = catalog.groups.map(group => ({
+  ...group,
+  pages: group.slugs.map(bySlug),
+}));
+const pages = groups.flatMap(group => group.pages);
+const index = pages.findIndex(page => Astro.url.pathname === path(page.slug));
+const current = pages[index];
+const prev = pages[index - 1];
+const next = pages[index + 1];
+const sections = headings.filter((h: { depth: number }) => h.depth === 2);
+---
+<Shell title={frontmatter.title + ' · HiveFDE'} description={frontmatter.description || current.summary}>
+  <main id="main" class="reader wrap">
+    <aside class="sidebar">
+      <details class="chapter-menu" open>
+        <summary><Book aria-hidden="true"/>手册目录 <Chevron aria-hidden="true"/></summary>
+        {groups.map(group => (
+          <nav aria-label={group.label}>
+            <p class="nav-label">{group.label}</p>
+            {group.pages.map(page => (
+              <a href={path(page.slug)} aria-current={current === page ? 'page' : undefined}>{page.title}</a>
+            ))}
+          </nav>
+        ))}
+      </details>
+    </aside>
+    <div class="reader-body">
+      <div class="breadcrumb">
+        <a href={b}>HiveFDE</a><span>/</span><a href={path('overview')}>方法手册</a><span>/</span><span>{current.title}</span>
+      </div>
+      <article class="prose"><slot/></article>
+      <nav class="pager" aria-label="相邻章节">
+        {prev && <a href={path(prev.slug)} rel="prev"><Left aria-hidden="true"/><div><small>上一篇</small>{prev.title}</div></a>}
+        {next && <a href={path(next.slug)} rel="next"><div><small>下一篇</small>{next.title}</div><Right aria-hidden="true"/></a>}
+      </nav>
+      <div class="source-note">
+        <p><strong>公开脱敏说明：</strong>本页属于 HiveFDE {catalog.version} 公开方法论（核对于 {catalog.reviewedOn}）。文中提及的“某市智慧路灯运维”为脱敏后的合成示范案例，不包含真实客户、真实库表或生产环境连接能力。</p>
+      </div>
+    </div>
+    <aside class="toc">
+      <details open>
+        <summary><List aria-hidden="true"/>本页目录 <Chevron aria-hidden="true"/></summary>
+        <nav aria-label="本页目录">
+          {sections.map((h: { slug: string; text: string }) => <a href={'#' + h.slug}>{h.text}</a>)}
+        </nav>
+      </details>
+    </aside>
+  </main>
+</Shell>
+<script>
+  const chapters = document.querySelector<HTMLDetailsElement>('.chapter-menu')!;
+  const contents = document.querySelector<HTMLDetailsElement>('.toc details')!;
+  const mobile = matchMedia('(max-width: 840px)');
+  const narrow = matchMedia('(max-width: 1120px)');
+  const layout = () => {
+    chapters.open = !mobile.matches;
+    contents.open = !narrow.matches;
+  };
+  layout();
+  mobile.addEventListener('change', layout);
+  narrow.addEventListener('change', layout);
+  contents.querySelector('nav')!.addEventListener('click', () => {
+    if (narrow.matches) contents.open = false;
+  });
+
+  const links = [...contents.querySelectorAll('a')];
+  const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))!).filter(Boolean);
+  let active = -1;
+  function followSection() {
+    let idx = sections.findLastIndex(section => section.getBoundingClientRect().top <= 150);
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) idx = sections.length - 1;
+    if (idx === active) return;
+    links[active]?.removeAttribute('aria-current');
+    links[idx]?.setAttribute('aria-current', 'location');
+    active = idx;
+  }
+  followSection();
+  window.addEventListener('scroll', followSection, { passive: true });
+  window.addEventListener('resize', followSection);
+</script>

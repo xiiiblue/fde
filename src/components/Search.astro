@@ -1,0 +1,110 @@
+---
+import Search from '@tabler/icons/outline/search.svg';
+import Close from '@tabler/icons/outline/x.svg';
+const base = import.meta.env.BASE_URL;
+---
+<dialog id="search" aria-label="搜索 HiveFDE 手册">
+  <form method="dialog">
+    <Search aria-hidden="true"/>
+    <input type="search" placeholder="搜索四仓治理、一源多端、确定性脚本或反模式…" aria-label="搜索关键词" autocomplete="off" autofocus/>
+    <button class="icon-button" aria-label="关闭搜索"><Close aria-hidden="true"/></button>
+  </form>
+  <div class="search-body">
+    <p role="status"></p>
+    <div class="results"></div>
+  </div>
+  <div class="search-bottom">
+    <span>按方向键选择，回车打开</span>
+    <a href={base + 'read/overview/'}>浏览全部 12 篇</a>
+  </div>
+</dialog>
+<script>
+  type Section = { chapter: string; title: string; href: string; body: string };
+  const openButton = document.querySelector<HTMLButtonElement>('#open-search')!;
+  const dialog = document.querySelector<HTMLDialogElement>('#search')!;
+  const input = dialog.querySelector('input')!;
+  const status = dialog.querySelector('p')!;
+  const results = dialog.querySelector<HTMLElement>('.results')!;
+  let sections: Section[] = [];
+  let loading = false;
+
+  function render() {
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    const matches = sections.map(section => {
+      const index = section.body.toLowerCase().indexOf(query);
+      const score = section.title.toLowerCase().includes(query) ? 3
+        : section.chapter.toLowerCase().includes(query) && !section.href.includes('#') ? 2
+        : index >= 0 ? 1 : 0;
+      return { section, index, score };
+    }).filter(item => query ? item.score : !item.section.href.includes('#'))
+      .sort((a, b) => b.score - a.score);
+    status.textContent = !query ? '全部章节目录' : matches.length ? '找到 ' + matches.length + ' 个相关段落' : '没有匹配内容，试试“四仓”“核对单”或“反模式”。';
+    for (const { section, index } of matches) {
+      const link = document.createElement('a');
+      const title = document.createElement('strong');
+      const summary = document.createElement('span');
+      link.href = section.href;
+      title.textContent = section.chapter === section.title ? section.title : section.chapter + ' · ' + section.title;
+      const start = Math.max(0, index - 14);
+      summary.textContent = (start ? '…' : '') + section.body.slice(start, start + 76);
+      link.append(title, summary);
+      results.append(link);
+    }
+    results.parentElement!.scrollTop = 0;
+  }
+
+  async function openSearch() {
+    if (!dialog.open) dialog.showModal();
+    input.focus();
+    input.select();
+    if (loading) return;
+    if (!sections.length) {
+      loading = true;
+      status.textContent = '正在载入手册索引…';
+      try {
+        const response = await fetch(import.meta.env.BASE_URL + 'search-index.json');
+        if (!response.ok) throw new Error();
+        sections = await response.json();
+      } catch {
+        status.textContent = '暂时无法搜索，请直接浏览章节目录。';
+        return;
+      } finally {
+        loading = false;
+      }
+    }
+    render();
+  }
+
+  openButton.hidden = false;
+  openButton.addEventListener('click', openSearch);
+  input.addEventListener('input', () => { if (sections.length) render(); });
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
+    const links = Array.from(results.querySelectorAll('a'));
+    if (event.key === 'Enter' && event.target === input) {
+      event.preventDefault();
+      links[0]?.click();
+    }
+    if (!links.length || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    event.preventDefault();
+    const index = links.indexOf(document.activeElement as HTMLAnchorElement);
+    if (event.key === 'ArrowDown') links[(index + 1) % links.length].focus();
+    else if (index === 0) input.focus();
+    else (links[index - 1] ?? links.at(-1))?.focus();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || (event.target as Element).closest('a')) dialog.close();
+  });
+</script>

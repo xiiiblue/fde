@@ -1,0 +1,133 @@
+---
+const steps = [
+  {
+    id: 'step-1',
+    num: '01',
+    short: '拆清业务对象',
+    title: '先对齐“到底在数什么”，再谈指标和报表',
+    paragraphs: [
+      '现场同事常问：“系统大屏明明显示单灯在线率 100%，为什么巡查发现路面上黑了一排灯？”如果直接拿旧操作手册喂给大模型，AI 只会机械复述定义，根本解不开矛盾。',
+      'FDE 第一步不是写提示词，而是把设施拆成清晰的层级关系：控制箱 → 回路 → 灯杆 → 控制器 → 发光灯源。当现场大量存在“一台控制器管两盏灯”时，在线率按控制器去重（只要一路通信在线，整台就算在线），亮灯率却按每一盏灯源独立判定。两把尺子量的根本不是同一层对象。',
+    ],
+    output: '《设备层级与指标分母对照》与五级拓扑图，让业务、运维与 AI 使用同一套名词词典。',
+    boundary: '不把“通信在线”等同于“灯一定亮”，也不把杆数直接当作应亮灯数。',
+  },
+  {
+    id: 'step-2',
+    num: '02',
+    short: '源码反向核证',
+    title: '不轻信口头传说，直接从运行代码与元数据找事实',
+    paragraphs: [
+      '运行十年的业务系统里，历史文档往往滞后甚至相互矛盾：有人说亮灯率分母是全量灯数，有人说要扣掉维修排除名单，还有人说无巡测的灯默认算灭。',
+      'FDE 会直接对照后台统计代码、定时任务与只读表结构，把“系统当下到底怎么算”白纸黑字核实清楚；同时把代码里看不出来的管理口径（例如哪些排除项算考核免责、哪套节能算法为商务结算依据）单独拎出来，列进《业务核对单》交给业务方拍板。',
+    ],
+    output: '三层事实清单：已核证代码事实、历史样本数据特征、20 项待业务确认清单。',
+    boundary: '明确区分“系统怎么算”与“业务怎么考核”，绝不替业务方拍板定规则。',
+  },
+  {
+    id: 'step-3',
+    num: '03',
+    short: '一源多端分发',
+    title: '一份 Git 源稿，同时供给知识站、群机器人与工作台',
+    paragraphs: [
+      '业务口径理顺之后，最怕“文档发群一份、知识库传一份、机器人再改一份”，两周后三处说法各执一词。',
+      'HiveFDE 采用单一真相源架构：全部业务文档在独立的知识仓库中按章节维护，再由构建脚本按场景自动产出三种形态——免登录内网静态站（带矢量图与全文检索）、即时通讯群机器人知识包（带哈希校验）、以及 AI 员工工作台纯文本知识库（自动剥离网页标签、保留文档编号兼容旧链接）。',
+    ],
+    output: '一套可自动化构建、带 SHA-256 基线校验的三端同步发布流水线。',
+    boundary: '禁止绕过 Git 源头直接在线上后台手工改正文，防止多端口径漂移。',
+  },
+  {
+    id: 'step-4',
+    num: '04',
+    short: '脚本与权限控边',
+    title: '大模型管理解与表达，确定性脚本管复算与防越界',
+    paragraphs: [
+      '让大模型自己心算跨夜时长、电流死区或动态拼装几十张历史分表的 SQL，迟早会在边界条件上出错；把所有数据权限一股脑开放给所有岗位，又会触发越权风险。',
+      '因此要按岗位配置最小权限（只读工具 + 辖区白名单 + 配套表结构字典），并把高频数值复算、去重统计与固定时间窗封装成确定性本地脚本。AI 负责读懂问题、路由入口、调用工具并把结果讲成人话，绝不靠猜数或硬凑口径。',
+    ],
+    output: '分仓治理的技能包、只读数据接口、岗位规范矩阵与四仓版本锁。',
+    boundary: '禁止未授权写操作、禁止跨辖区查数、禁止给岗位配了查询技能却不配数据字典。',
+  },
+  {
+    id: 'step-5',
+    num: '05',
+    short: '可读性与回归验收',
+    title: '既要过 60 题防错门禁，更要让一线业务员一眼读懂',
+    paragraphs: [
+      '第一版按工程思维写出来的知识库，往往能通过机器回归测试，却充满了“非当前态抑制”“同刻同口径电参”这类晦涩长句，一线业务员点开两分钟就想关掉。',
+      '真正的收尾必须补上两道关：一是通俗化重构，前置《核心指标速查》《常见报警排查》等面向人的速查手册；二是分层验收——静态基线检查 + 场景回归题库 + 员工端真实权限回读，确保每个岗位看到的资料、搜到的答案和防越权隔离都实测通过。',
+    ],
+    output: '面向一线阅读的速查体系、自动化回归校验与离线可还原的发布基线。',
+    boundary: '警惕“应试过拟合”：不能为了通过固定题库不断往全局规范里打补丁。',
+  },
+];
+---
+<div class="walkthrough" id="fde-walkthrough">
+  <div class="wt-tabs" role="tablist" aria-label="HiveFDE 五步落地演示">
+    {steps.map((step, i) => (
+      <button
+        type="button"
+        class="wt-tab"
+        role="tab"
+        id={'tab-' + step.id}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        aria-controls={'panel-' + step.id}
+        tabindex={i === 0 ? '0' : '-1'}
+      >
+        <small>步骤 {step.num}</small>
+        <strong>{step.short}</strong>
+      </button>
+    ))}
+  </div>
+
+  {steps.map((step, i) => (
+    <div
+      class="wt-panel"
+      role="tabpanel"
+      id={'panel-' + step.id}
+      aria-labelledby={'tab-' + step.id}
+      hidden={i !== 0}
+    >
+      <div class="wt-detail">
+        <h3>{step.title}</h3>
+        {step.paragraphs.map(text => <p>{text}</p>)}
+      </div>
+      <div class="wt-box">
+        <div class="wt-meta-card">
+          <h4>这一步沉淀什么工程产物</h4>
+          <p>{step.output}</p>
+        </div>
+        <div class="wt-meta-card boundary">
+          <h4>这一步必须守住的红线</h4>
+          <p>{step.boundary}</p>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  const root = document.querySelector('#fde-walkthrough');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const activate = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(i));
+      tab.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') { event.preventDefault(); activate((i + 1) % tabs.length, true); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); activate((i - 1 + tabs.length) % tabs.length, true); }
+        if (event.key === 'Home') { event.preventDefault(); activate(0, true); }
+        if (event.key === 'End') { event.preventDefault(); activate(tabs.length - 1, true); }
+      });
+    });
+  }
+</script>

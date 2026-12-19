@@ -1,0 +1,95 @@
+{
+  "siteName": "HiveFDE",
+  "subtitle": "把复杂旧业务，工程化地装进 AI 工作台",
+  "version": "V1.0",
+  "reviewedOn": "2026-12-19",
+  "repository": "xiiiblue/fde",
+  "groups": [
+    {
+      "id": "start",
+      "label": "入门导读",
+      "summary": "看懂 FDE 的位置、边界，以及一次真实业务落地的完整切片。",
+      "slugs": ["overview", "why-fde", "field-case"]
+    },
+    {
+      "id": "build",
+      "label": "摸底与资产治理",
+      "summary": "从十年老系统反向核证口径，用四仓解耦、一源多端与确定性脚本把业务装稳。",
+      "slugs": ["discovery", "four-repos", "single-source", "deterministic-skills"]
+    },
+    {
+      "id": "deliver",
+      "label": "可读性、验收与反模式",
+      "summary": "让一线业务员读得懂、让机器验得准，并直面真实踩过的六大工程反模式。",
+      "slugs": ["human-readable", "verification", "anti-patterns", "token-ledger"]
+    },
+    {
+      "id": "meta",
+      "label": "关于本站",
+      "summary": "公开脱敏红线、许可边界与本地校验方法。",
+      "slugs": ["about"]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "overview",
+      "title": "方法总览",
+      "summary": "HiveFDE 在蜂巢三部曲中的位置、五步落地蓝图与第一版适用边界。"
+    },
+    {
+      "slug": "why-fde",
+      "title": "为什么“文档全塞进知识库”会失败",
+      "summary": "拆解企业 AI 落地卡在最后一公里的四个根因，明确 FDE 不越权、不代业务拍板的铁律。"
+    },
+    {
+      "slug": "field-case",
+      "title": "贯穿案例：在线率 100%，路面却黑了一排灯",
+      "summary": "以脱敏后的城市路灯运维为例，五步走通从业务困惑到可验收 AI 能力的完整闭环。"
+    },
+    {
+      "slug": "discovery",
+      "title": "老系统反向摸底与源码实证",
+      "summary": "面对代码与文档脱节的遗留系统，如何建立三层事实基线并用“业务核对单”逼出隐性口径。"
+    },
+    {
+      "slug": "four-repos",
+      "title": "四仓解耦与版本锁定",
+      "summary": "为什么把知识、技能、面板、岗位配置分仓维护，以及如何用版本锁和离线还原防止漂移。"
+    },
+    {
+      "slug": "single-source",
+      "title": "一源多端分发链路",
+      "summary": "一份 Git 源稿如何同步驱动免登录知识站、群机器人与员工工作台，彻底消灭多头维护。"
+    },
+    {
+      "slug": "deterministic-skills",
+      "title": "大模型与确定性脚本怎么分工",
+      "summary": "只读最小权限、辖区门禁、数值复算脚本与岗位能力配套自检。"
+    },
+    {
+      "slug": "human-readable",
+      "title": "从“过机测”到“人看得懂”",
+      "summary": "消除 AI 生成文档的晦涩表达，建立“速查手册 + 专题问答 + 矢量图示”的阅读体验。"
+    },
+    {
+      "slug": "verification",
+      "title": "分层验证与业务验收",
+      "summary": "静态基线、场景化回归题库与员工端实测回读三道防线，以及如何防止应试过拟合。"
+    },
+    {
+      "slug": "anti-patterns",
+      "title": "六大实战反模式与避坑清单",
+      "summary": "直面真实落地踩过的六个硬坑：规范过载、脚本漂移、路径脱节、有刀没鞘、应试过拟合与演示假闭环。"
+    },
+    {
+      "slug": "token-ledger",
+      "title": "长程工程账本与跨行业复用",
+      "summary": "以约 20 亿 Token 级长程 FDE 实战为参照，复盘算力该花在哪里以及如何迁移到第二个行业。"
+    },
+    {
+      "slug": "about",
+      "title": "脱敏边界与网站维护",
+      "summary": "本站的公开脱敏红线、开源许可边界、三站关联与本地验证命令。"
+    }
+  ]
+}

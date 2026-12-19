@@ -1,0 +1,88 @@
+---
+const items = [
+  {
+    id: 'source',
+    label: '口径来源',
+    ragTitle: '把历史文档、PPT 与聊天记录一股脑塞进向量库',
+    ragBody: '旧文档里过期口径、个人理解与现行代码混在一起。AI 每次回答像抽盲盒，业务员一追问“分母到底扣不扣排除项”就露馅。',
+    fdeTitle: '源码与数据库元数据实证 + 业务核对单',
+    fdeBody: '先从正在运行的后端逻辑和只读表结构反向查清“系统实际怎么算”，再把待确认的管理与考核口径单独列出核对单，交给业务方拍板。',
+  },
+  {
+    id: 'sync',
+    label: '资产维护',
+    ragTitle: '页面后台手工改文本，多处副本很快互相打架',
+    ragBody: '知识库、机器人提示词、前端说明文档各自为政；改了一处口径，其他入口没人同步，时间一长没人知道哪份才是准的。',
+    fdeTitle: '四仓解耦 + 一源多端 + 哈希版本锁',
+    fdeBody: '知识、技能、面板、岗位配置分仓管理，同一份 Git 源稿经脚本自动分发至知识站、群机器人与工作台，并用版本清单锁定跨仓组合。',
+  },
+  {
+    id: 'calc',
+    label: '计算与权限',
+    ragTitle: '指望大模型裸拼 SQL、心算比率，且所有岗位一把梭',
+    ragBody: '跨夜时间窗、多层去重和电流死区极易算错；把全库权限发给一线巡检岗位，既违反最小权限原则，又增加越权风险。',
+    fdeTitle: '确定性脚本复算 + 岗位最小权限矩阵',
+    fdeBody: '高频查数、时间窗与数值复算交给确定性脚本与只读接口，按岗位严格切分技能、知识库与辖区白名单，缺证即停、绝不硬猜。',
+  },
+  {
+    id: 'readability',
+    label: '阅读体验',
+    ragTitle: '堆砌晦涩技术黑话，业务员看不懂也不愿打开',
+    ragBody: '直接由模型批量生成的知识条目常充满缩写、反引号和防御性长句，虽然能命中检索词，但人类读者根本找不到想看的公式和排查步骤。',
+    fdeTitle: '人机双轨：顶部业务速查 + 专题问答 + 矢量图',
+    fdeBody: '定下通俗写作底线，先给一线提供一眼看懂的速查手册与清晰图示，再把详细规则和案例作为下钻依据，兼顾人类阅读与 AI 检索。',
+  },
+  {
+    id: 'qa',
+    label: '验收方式',
+    ragTitle: '随便聊三五个好问题，看着通顺就宣布上线',
+    ragBody: '上线后一遇真实追问、路径改名或岗位隔离边界立刻翻车，而且没有离线还原手段，线上改坏了只能靠记忆一点点往回找。',
+    fdeTitle: '静态基线 + 场景回归 + 员工端实测回读',
+    fdeBody: '每次变更跑通构建与链接检查、离线打包还原校验，并用不同岗位真实登录态做知识库回读、检索命中与越权拦截验证。',
+  },
+];
+---
+<div id="fde-compare">
+  <div class="compare-controls" role="group" aria-label="选择对比维度">
+    {items.map((item, i) => (
+      <button
+        type="button"
+        class="pill-btn"
+        data-compare={item.id}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+      >
+        {item.label}
+      </button>
+    ))}
+  </div>
+
+  {items.map((item, i) => (
+    <div class="compare-cards" data-panel={item.id} hidden={i !== 0}>
+      <div class="compare-card">
+        <span class="compare-badge">常见粗糙做法</span>
+        <h3>{item.ragTitle}</h3>
+        <p>{item.ragBody}</p>
+      </div>
+      <div class="compare-card fde">
+        <span class="compare-badge">HiveFDE 工程做法</span>
+        <h3>{item.fdeTitle}</h3>
+        <p>{item.fdeBody}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script>
+  const box = document.querySelector('#fde-compare');
+  if (box) {
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-compare]')];
+    const panels = [...box.querySelectorAll<HTMLElement>('[data-panel]')];
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.compare;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.compare === target)));
+        panels.forEach(p => { p.hidden = p.dataset.panel !== target; });
+      });
+    });
+  }
+</script>

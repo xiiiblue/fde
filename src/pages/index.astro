@@ -1,0 +1,175 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Walkthrough from '../components/Walkthrough.astro';
+import Compare from '../components/Compare.astro';
+import catalog from '../data/catalog.json';
+import '../styles/home.css';
+import ArrowRight from '@tabler/icons/outline/arrow-right.svg';
+import Book from '@tabler/icons/outline/book.svg';
+
+const base = import.meta.env.BASE_URL;
+const bySlug = (slug: string) => catalog.pages.find(p => p.slug === slug)!;
+const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
+---
+<Shell>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">蜂巢工程方法论三部曲 · 业务落地</span>
+          <h1>把复杂旧业务，工程化地装进 AI 工作台</h1>
+          <p class="hero-lead">
+            <strong>HiveFDE</strong> 总结的不是大模型的原理，而是平台建好之后的最后一公里：面对运行十年、文档与代码脱节的传统行业系统，如何通过源码实证、四仓治理、一源多端分发与分层验收，交出一套真正能给一线岗位使用的 AI 业务体系。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href={base + 'read/field-case/'}>
+              <span>从贯穿案例读起</span><ArrowRight aria-hidden="true"/>
+            </a>
+            <a class="btn btn-secondary" href={base + 'read/overview/'}>
+              <Book aria-hidden="true"/><span>浏览全部 12 篇手册</span>
+            </a>
+          </div>
+          <p class="hero-note">
+            V1.0 提炼自城市基础设施照明运维的长程重构实战；全站案例已彻底脱敏，不含真实客户与内部系统细节。
+          </p>
+        </div>
+
+        <figure class="hero-diagram">
+          <svg viewBox="0 0 560 356" role="img" aria-label="HiveFDE 从老系统源码摸底到四仓资产与三端分发的工程蓝图">
+            <defs>
+              <marker id="fde-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F766E"/>
+              </marker>
+            </defs>
+            <!-- Row 1: Legacy Inputs -->
+            <rect x="14" y="14" width="532" height="66" rx="12" fill="var(--bg)" stroke="var(--line-strong)" stroke-width="1"/>
+            <text x="30" y="37" font-size="12" font-weight="700" fill="var(--muted)">1. 现实起点：运行多年的遗留业务系统</text>
+            <rect x="30" y="47" width="114" height="24" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="87" y="63" font-size="11.5" text-anchor="middle" fill="var(--ink-soft)">前后端运行源码</text>
+            <rect x="156" y="47" width="118" height="24" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="215" y="63" font-size="11.5" text-anchor="middle" fill="var(--ink-soft)">只读库表元数据</text>
+            <rect x="286" y="47" width="114" height="24" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+            <text x="343" y="63" font-size="11.5" text-anchor="middle" fill="var(--ink-soft)">历史报表与工单</text>
+            <rect x="412" y="47" width="118" height="24" rx="6" fill="var(--warn-bg)" stroke="var(--warn-line)"/>
+            <text x="471" y="63" font-size="11.5" text-anchor="middle" fill="var(--warn-ink)">20 问业务核对单</text>
+
+            <line x1="280" y1="80" x2="280" y2="106" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+
+            <!-- Row 2: Four-Repo Governance -->
+            <rect x="14" y="110" width="532" height="104" rx="12" fill="var(--accent-soft)" stroke="var(--accent-line)" stroke-width="1.2"/>
+            <text x="30" y="134" font-size="12.5" font-weight="700" fill="var(--accent)">2. 核心工程层：四仓解耦治理与统一版本锁</text>
+            <rect x="30" y="146" width="118" height="54" rx="8" fill="var(--surface)" stroke="var(--accent-line)"/>
+            <text x="89" y="168" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">知识仓库</text>
+            <text x="89" y="187" font-size="11" text-anchor="middle" fill="var(--muted)">速查 · 问答 · 字典</text>
+
+            <rect x="158" y="146" width="118" height="54" rx="8" fill="var(--surface)" stroke="var(--accent-line)"/>
+            <text x="217" y="168" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">技能仓库</text>
+            <text x="217" y="187" font-size="11" text-anchor="middle" fill="var(--muted)">确定性脚本 · 门禁</text>
+
+            <rect x="286" y="146" width="118" height="54" rx="8" fill="var(--surface)" stroke="var(--accent-line)"/>
+            <text x="345" y="168" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">面板仓库</text>
+            <text x="345" y="187" font-size="11" text-anchor="middle" fill="var(--muted)">资产 · 诊断 · 概览</text>
+
+            <rect x="414" y="146" width="116" height="54" rx="8" fill="var(--surface)" stroke="var(--accent-line)"/>
+            <text x="472" y="168" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">配置与回归仓</text>
+            <text x="472" y="187" font-size="11" text-anchor="middle" fill="var(--muted)">岗位规范 · 回归集</text>
+
+            <line x1="112" y1="214" x2="112" y2="242" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+            <line x1="280" y1="214" x2="280" y2="242" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+            <line x1="448" y1="214" x2="448" y2="242" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+
+            <!-- Row 3: Multi-channel Delivery -->
+            <rect x="14" y="246" width="166" height="94" rx="12" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="97" y="272" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">内网静态知识站</text>
+            <text x="97" y="294" font-size="11.5" text-anchor="middle" fill="var(--muted)">免登录直查 · 全文搜索</text>
+            <text x="97" y="314" font-size="11.5" text-anchor="middle" fill="var(--muted)">矢量图示 · 面向人类阅读</text>
+
+            <rect x="197" y="246" width="166" height="94" rx="12" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="280" y="272" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">即时通讯群机器人</text>
+            <text x="280" y="294" font-size="11.5" text-anchor="middle" fill="var(--muted)">选文同步 · 哈希校验</text>
+            <text x="280" y="314" font-size="11.5" text-anchor="middle" fill="var(--muted)">群内即问即答 · 零门槛</text>
+
+            <rect x="380" y="246" width="166" height="94" rx="12" fill="var(--surface)" stroke="var(--line-strong)"/>
+            <text x="463" y="272" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">AI 员工工作台</text>
+            <text x="463" y="294" font-size="11.5" text-anchor="middle" fill="var(--muted)">按岗授权 · 只读查数</text>
+            <text x="463" y="314" font-size="11.5" text-anchor="middle" fill="var(--muted)">脚本复算 · 可审计回读</text>
+          </svg>
+          <figcaption>图 1：HiveFDE 业务落地总览——源码实证输入、四仓解耦治理与一源三端交付。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trilogy-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="trilogy-heading">它在蜂巢工程体系中的位置</h2>
+          <p>平台造出来只是第一步，持续迭代和啃下真实行业业务需要各自对应的方法论。</p>
+        </div>
+        <div class="trilogy-grid">
+          <a class="trilogy-card" href="https://www.bluexiii.com/acdl/">
+            <span class="trilogy-tag">第一环 · 造平台</span>
+            <h3>ACDL · Agent 协同研发体系</h3>
+            <p>解决“怎么用 AI 规范地设计和编写软件”，建立文档优先、代码验证与人机协同的工程秩序。</p>
+          </a>
+          <a class="trilogy-card" href="https://www.bluexiii.com/flow/">
+            <span class="trilogy-tag">第二环 · 养平台</span>
+            <h3>HiveFlow · 自动化交付流水线</h3>
+            <p>解决“怎么让用户反馈到修复交付自动衔接”，把调查、审批、开发、验证和原群回执串成闭环。</p>
+          </a>
+          <a class="trilogy-card active" href={base + 'read/overview/'}>
+            <span class="trilogy-tag">第三环 · 啃业务（本站）</span>
+            <h3>HiveFDE · 业务落地工程方法</h3>
+            <p>解决“怎么把十年遗留业务装进 AI 工作台”，把零散口头经验变成可验证、可复用、可还原的工程资产。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="walkthrough" aria-labelledby="wt-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="wt-heading">五步拆解：在线率 100%，路面为什么黑了一排灯？</h2>
+          <p>用一条脱敏后的城市路灯运维真实困惑，点击下方步骤看 HiveFDE 如何把一个业务问题落成稳固的 AI 能力。</p>
+        </div>
+        <Walkthrough/>
+      </div>
+    </section>
+
+    <section class="section" id="compare" aria-labelledby="compare-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="compare-heading">为什么不能“把文档全塞进知识库”了事？</h2>
+          <p>切换五个关键维度，对比常见的粗糙接入方式与 HiveFDE 的工程化做法。</p>
+        </div>
+        <Compare/>
+      </div>
+    </section>
+
+    <section class="section" id="chapters" aria-labelledby="chapters-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="chapters-heading">12 篇公开方法手册</h2>
+          <p>按阶段编排，也可直接按 <code>⌘K</code> / <code>Ctrl+K</code> 全文检索关键词。</p>
+        </div>
+        <div class="map-groups">
+          {groups.map(group => (
+            <div class="map-group">
+              <div class="map-group-head">
+                <h3>{group.label}</h3>
+                <p>{group.summary}</p>
+              </div>
+              <div class="chapter-grid">
+                {group.pages.map(page => (
+                  <a class="chapter-card" href={base + 'read/' + page.slug + '/'}>
+                    <strong>{page.title}</strong>
+                    <span>{page.summary}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Shell>

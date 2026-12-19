@@ -1,0 +1,20 @@
+{
+  "name": "hivefde-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "npm run build && node --test tests/site.test.mjs"
+  },
+  "dependencies": {
+    "@tabler/icons": "3.57.0",
+    "astro": "7.4.0"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,18 @@
+HiveFDE website (fde)
+Copyright 2026 HiveFDE website contributors.
+
+This distribution includes website code and anonymized field-deployment
+engineering (FDE) methodology material distilled from real-world AI
+onboarding practice.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+Third-party components retain their original licenses and notices; this
+notice does not replace those third-party notices.
+Proprietary business data, customer details, internal source code, and
+operational access are excluded from this distribution.
+
+Website: https://www.bluexiii.com/fde/
+Source repository: https://github.com/xiiiblue/fde
+
+This website includes Tabler Icons (MIT), copyright (c) 2020-2026 Paweł Kuna.
+The license text is distributed in public/tabler-license.txt.
