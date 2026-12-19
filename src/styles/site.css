@@ -1,17 +1,17 @@
 :root {
-  --bg: #f7faf9;
+  --bg: #faf9f6;
   --surface: #ffffff;
-  --surface-tint: #edf4f2;
-  --surface-hover: #e3eeeb;
-  --ink: #102724;
+  --surface-tint: #f1f1ef;
+  --surface-hover: #e7e8eb;
+  --ink: #11213e;
   --ink-soft: #2e3440;
   --muted: #525866;
   --line: rgba(17, 19, 24, 0.1);
   --line-strong: rgba(17, 19, 24, 0.18);
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: #e6f4f1;
-  --accent-line: rgba(15, 118, 110, 0.24);
+  --accent: #1b365f;
+  --accent-hover: #10213f;
+  --accent-soft: #edf1f7;
+  --accent-line: rgba(27, 54, 95, 0.24);
   --warn-bg: #fef7ea;
   --warn-ink: #8a4b08;
   --warn-line: rgba(180, 105, 14, 0.24);
@@ -26,19 +26,19 @@
 }
 
 [data-theme="dark"] {
-  --bg: #101317;
-  --surface: #171c22;
-  --surface-tint: #1d242c;
-  --surface-hover: #252e38;
+  --bg: #0d1525;
+  --surface: #151f32;
+  --surface-tint: #1f2b40;
+  --surface-hover: #2b374c;
   --ink: #eef1f4;
   --ink-soft: #d2d8e0;
   --muted: #98a2b3;
   --line: rgba(238, 241, 244, 0.1);
   --line-strong: rgba(238, 241, 244, 0.18);
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --accent-line: rgba(45, 212, 191, 0.28);
+  --accent: #ffca68;
+  --accent-hover: #ffe2a6;
+  --accent-soft: rgba(255, 202, 104, 0.12);
+  --accent-line: rgba(255, 202, 104, 0.28);
   --warn-bg: rgba(245, 158, 11, 0.12);
   --warn-ink: #fbbf24;
   --warn-line: rgba(245, 158, 11, 0.28);
@@ -201,8 +201,8 @@ dialog#search input {
 .btn svg { width: 17px; height: 17px; }
 .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-[data-theme="dark"] .btn-primary { color: #0b1414; }
-[data-theme="dark"] .btn-primary:hover { color: #0b1414; }
+[data-theme="dark"] .btn-primary { color: #101a2c; }
+[data-theme="dark"] .btn-primary:hover { color: #101a2c; }
 .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
 .btn-secondary:hover { background: var(--surface-tint); color: var(--ink); }
 

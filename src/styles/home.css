@@ -1,12 +1,11 @@
 /* 首页导读 */
 .hero {
   padding: clamp(48px, 5vw, 76px) 0;
-  background: radial-gradient(ellipse at 73% 52%, var(--accent-soft), transparent 61%);
 }
 .hero-grid {
   display: grid; grid-template-columns: 46% 54%; align-items: center;
 }
-.hero-art { width: 100%; height: auto; filter: drop-shadow(0 18px 16px rgb(8 68 62 / 12%)); }
+.hero-art { width: 100%; height: auto; filter: drop-shadow(0 18px 16px rgb(17 33 62 / 12%)); }
 .eyebrow, .case-label {
   display: inline-flex; align-items: center; gap: 7px; font-size: 14px;
   color: var(--accent); font-weight: 650;
@@ -16,19 +15,19 @@
   margin: 20px 0 22px; font-size: clamp(42px, 5.1vw, 72px);
   line-height: 1.2; letter-spacing: -0.045em; font-weight: 800;
 }
-.hero h1 em { color: var(--accent); font-style: normal; }
+.eyebrow svg { color: var(--ink); fill: #ffbd43; }
 .hero-lead {
   margin: 0 0 30px; font-size: clamp(16px, 1.35vw, 19px); color: var(--muted); line-height: 1.85;
 }
 .hero-actions { display: flex; gap: 12px; }
 .hero-actions .btn { padding: 12px 24px; font-size: 16px; border-radius: 11px; }
-.hero-actions .btn-primary { box-shadow: 0 6px 16px rgb(10 115 101 / 16%); }
+.hero-actions .btn-primary { box-shadow: 0 6px 16px rgb(17 33 62 / 16%); }
 
 #walkthrough { padding-top: 0; }
 #walkthrough .wrap {
   width: min(calc(100% - 48px), 1200px); padding: 30px 34px 20px;
   background: var(--surface); border: 1px solid var(--line);
-  border-radius: 24px; box-shadow: 0 12px 42px rgb(8 68 62 / 6%);
+  border-radius: 24px; box-shadow: 0 12px 42px rgb(17 33 62 / 6%);
 }
 .case-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .case-heading h2 { margin: 6px 0 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.4; }

@@ -14,7 +14,7 @@ HiveFDE 的解法是**四仓解耦 + 统一版本锁 + 离线还原校验**。
 <svg viewBox="0 0 820 248" role="img" aria-label="HiveFDE 四仓解耦与版本锁定架构图">
 <defs>
 <marker id="repo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-<path d="M 1 1 L 9 5 L 1 9 z" fill="#0F766E"/>
+<path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
 </marker>
 </defs>
 <rect x="20" y="18" width="240" height="96" rx="12" fill="var(--surface)" stroke="var(--line-strong)"/>
@@ -29,9 +29,9 @@ HiveFDE 的解法是**四仓解耦 + 统一版本锁 + 离线还原校验**。
 <text x="680" y="45" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)">3. 面板仓库</text>
 <text x="680" y="68" font-size="12" text-anchor="middle" fill="var(--muted)">资产画像 · 报警分析 · 健康概览</text>
 <text x="680" y="88" font-size="12" text-anchor="middle" fill="var(--muted)">现役包与归档撤下包严格分置</text>
-<line x1="140" y1="114" x2="290" y2="148" stroke="#0F766E" stroke-width="1.5" marker-end="url(#repo-arrow)"/>
-<line x1="410" y1="114" x2="410" y2="148" stroke="#0F766E" stroke-width="1.5" marker-end="url(#repo-arrow)"/>
-<line x1="680" y1="114" x2="530" y2="148" stroke="#0F766E" stroke-width="1.5" marker-end="url(#repo-arrow)"/>
+<line x1="140" y1="114" x2="290" y2="148" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#repo-arrow)"/>
+<line x1="410" y1="114" x2="410" y2="148" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#repo-arrow)"/>
+<line x1="680" y1="114" x2="530" y2="148" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#repo-arrow)"/>
 <rect x="110" y="152" width="600" height="80" rx="12" fill="var(--accent-soft)" stroke="var(--accent-line)" stroke-width="1.3"/>
 <text x="410" y="179" font-size="14.5" font-weight="700" text-anchor="middle" fill="var(--accent)">4. 业务配置与回归仓库（总装配与版本锁）</text>
 <text x="410" y="201" font-size="12" text-anchor="middle" fill="var(--ink-soft)">岗位授权矩阵 · 员工工作规范 · 归档文档清单 · 场景回归题库 · 四仓精确提交锁</text>

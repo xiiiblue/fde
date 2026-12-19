@@ -18,14 +18,14 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow"><Bulb aria-hidden="true"/>前线部署工程 · HiveFDE</span>
-          <h1>把老系统的业务<br/><em>带进AI工作台</em></h1>
+          <h1>把老系统的业务<br/>带进AI工作台</h1>
           <p class="hero-lead">以路灯运维为例，学会核对业务规则、<br class="wide"/>编写查数脚本，让一线人员用AI排查故障。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#walkthrough">看五步拆解<ArrowRight aria-hidden="true"/></a>
             <a class="btn btn-secondary" href="#chapters"><Book aria-hidden="true"/>阅读手册</a>
           </div>
         </div>
-        <img class="hero-art" src={base + 'field-lighting.webp'} width="1536" height="1024"
+        <img class="hero-art" src={base + 'field-lighting-ink.webp'} width="1536" height="1024"
           fetchpriority="high" alt="巡检车驶过三盏路灯，其中一盏没有亮，旁边的监控面板仍显示在线"/>
       </div>
     </section>
@@ -46,7 +46,7 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
           <svg viewBox="0 0 560 356" role="img" aria-label="HiveFDE 从老系统源码摸底到四仓资产与三端分发的工程蓝图">
             <defs>
               <marker id="fde-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F766E"/>
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
               </marker>
             </defs>
             <!-- Row 1: Legacy Inputs -->
@@ -61,7 +61,7 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
             <rect x="412" y="47" width="118" height="24" rx="6" fill="var(--warn-bg)" stroke="var(--warn-line)"/>
             <text x="471" y="63" font-size="11.5" text-anchor="middle" fill="var(--warn-ink)">20 问业务核对单</text>
 
-            <line x1="280" y1="80" x2="280" y2="106" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+            <line x1="280" y1="80" x2="280" y2="106" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
 
             <!-- Row 2: Four-Repo Governance -->
             <rect x="14" y="110" width="532" height="104" rx="12" fill="var(--accent-soft)" stroke="var(--accent-line)" stroke-width="1.2"/>
@@ -82,9 +82,9 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
             <text x="472" y="168" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--ink)">配置与回归仓</text>
             <text x="472" y="187" font-size="11" text-anchor="middle" fill="var(--muted)">岗位规范 · 回归集</text>
 
-            <line x1="112" y1="214" x2="112" y2="242" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
-            <line x1="280" y1="214" x2="280" y2="242" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
-            <line x1="448" y1="214" x2="448" y2="242" stroke="#0F766E" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+            <line x1="112" y1="214" x2="112" y2="242" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+            <line x1="280" y1="214" x2="280" y2="242" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
+            <line x1="448" y1="214" x2="448" y2="242" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#fde-arrow)"/>
 
             <!-- Row 3: Multi-channel Delivery -->
             <rect x="14" y="246" width="166" height="94" rx="12" fill="var(--surface)" stroke="var(--line-strong)"/>

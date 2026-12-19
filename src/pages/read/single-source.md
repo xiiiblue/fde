@@ -17,7 +17,7 @@ description: 一份 Git 源稿如何同步驱动免登录知识站、群机器�
 <svg viewBox="0 0 820 230" role="img" aria-label="单一知识源头向内网知识站、群机器人与工作台三端自动分发示意图">
 <defs>
 <marker id="dist-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-<path d="M 1 1 L 9 5 L 1 9 z" fill="#0F766E"/>
+<path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent)"/>
 </marker>
 </defs>
 <rect x="20" y="60" width="196" height="108" rx="12" fill="var(--accent-soft)" stroke="var(--accent-line)" stroke-width="1.3"/>
@@ -25,9 +25,9 @@ description: 一份 Git 源稿如何同步驱动免登录知识站、群机器�
 <text x="118" y="116" font-size="12" text-anchor="middle" fill="var(--ink-soft)">业务速查 · 专题问答</text>
 <text x="118" y="136" font-size="12" text-anchor="middle" fill="var(--ink-soft)">分析方法 · 典型案例</text>
 <text x="118" y="156" font-size="11" text-anchor="middle" fill="var(--muted)">统一维护基线与哈希校验</text>
-<line x1="216" y1="90" x2="292" y2="48" stroke="#0F766E" stroke-width="1.5" marker-end="url(#dist-arrow)"/>
-<line x1="216" y1="114" x2="292" y2="114" stroke="#0F766E" stroke-width="1.5" marker-end="url(#dist-arrow)"/>
-<line x1="216" y1="138" x2="292" y2="180" stroke="#0F766E" stroke-width="1.5" marker-end="url(#dist-arrow)"/>
+<line x1="216" y1="90" x2="292" y2="48" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#dist-arrow)"/>
+<line x1="216" y1="114" x2="292" y2="114" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#dist-arrow)"/>
+<line x1="216" y1="138" x2="292" y2="180" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#dist-arrow)"/>
 <rect x="296" y="16" width="504" height="58" rx="10" fill="var(--surface)" stroke="var(--line-strong)"/>
 <text x="316" y="40" font-size="13.5" font-weight="700" fill="var(--ink)">形态一：内网静态知识站（面向人类直接阅读）</text>
 <text x="316" y="60" font-size="12" fill="var(--muted)">保留矢量图示与卡片排版 · 静态生成全文检索 · 构建后自动跑 30 组业务词命中验收</text>

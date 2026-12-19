@@ -64,7 +64,7 @@
 
 .prose {
   background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius-lg); padding: 36px; box-shadow: 0 8px 32px rgb(8 68 62 / 5%);
+  border-radius: var(--radius-lg); padding: 36px; box-shadow: 0 8px 32px rgb(17 33 62 / 5%);
 }
 .prose h1 {
   margin: 0 0 16px; font-size: clamp(25px, 3vw, 32px);
