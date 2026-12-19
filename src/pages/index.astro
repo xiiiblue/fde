@@ -121,7 +121,7 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
     <section class="section" id="chapters" aria-labelledby="chapters-heading">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="chapters-heading">12 篇公开方法手册</h2>
+          <h2 id="chapters-heading">{catalog.pages.length} 篇公开方法手册</h2>
           <p>按阶段编排，也可直接按 <code>⌘K</code> / <code>Ctrl+K</code> 全文检索关键词。</p>
         </div>
         <div class="map-groups">

@@ -17,7 +17,7 @@ function walk(dir) {
   return out;
 }
 
-test('静态构建产出完整：首页、404、12 篇手册与辅助文件齐全', () => {
+test('静态构建产出完整：首页、404、14 篇手册与辅助文件齐全', () => {
   assert.ok(existsSync(join(DIST, 'index.html')), '缺少首页');
   assert.ok(existsSync(join(DIST, '404.html')), '缺少 404 页');
   assert.ok(existsSync(join(DIST, '.nojekyll')), '缺少 .nojekyll');
@@ -26,7 +26,7 @@ test('静态构建产出完整：首页、404、12 篇手册与辅助文件齐�
   assert.ok(existsSync(join(DIST, 'search-index.json')), '缺少搜索索引');
 
   const groupSlugs = catalog.groups.flatMap(g => g.slugs);
-  assert.equal(groupSlugs.length, 12);
+  assert.equal(groupSlugs.length, 14);
   assert.deepEqual([...groupSlugs].sort(), catalog.pages.map(p => p.slug).sort());
 
   for (const page of catalog.pages) {
@@ -41,10 +41,10 @@ test('全文索引有效且覆盖核心关键词', () => {
   const index = JSON.parse(readFileSync(join(DIST, 'search-index.json'), 'utf8'));
   assert.ok(Array.isArray(index) && index.length >= 40, `索引条数过少: ${index.length}`);
   const coveredSlugs = new Set(index.map(x => x.href.split('/read/')[1]?.split('/')[0]).filter(Boolean));
-  assert.equal(coveredSlugs.size, 12, '搜索索引未覆盖全部 12 篇章节');
+  assert.equal(coveredSlugs.size, 14, '搜索索引未覆盖全部 14 篇章节');
 
   const blob = index.map(x => `${x.chapter} ${x.title} ${x.body}`).join('\n');
-  for (const kw of ['四仓', '一源多端', '确定性脚本', '核对单', '反模式', '20 亿', '一控多灯']) {
+  for (const kw of ['四仓', '一源多端', '确定性脚本', '核对单', '反模式', '20 亿', '一控多灯', '甜点档', '自我进化', '大局观']) {
     assert.ok(blob.includes(kw), `搜索索引缺少核心词: ${kw}`);
   }
 });
@@ -85,7 +85,7 @@ test('/fde/ 子路径站内链接与锚点全部有效', () => {
 test('公开脱敏红线：零敏感地名、客户名、内网地址、真实库表类名与禁用词', () => {
   const forbidden = [
     '泰华', '贺州', '桂城', '佛山', '八步', '平桂', '钟山', '昭平', '富川',
-    '郑启荣', '小羲', 'QueenBee', 'NotifyBee', 'telchina',
+    '郑启荣', '小羲', '羲和', 'QueenBee', 'NotifyBee', 'telchina',
     '10.10.', '192.168.', ':5178', ':18434', ':18431', '51.8', '33.203', '70.200',
     'sl.view_', 'sl.l_', 'sl.r_', 'BEnergySavingService', 'PhotosensorJobHandler',
     'lightinghezhou', 'htch0', 'hive-knowledge', 'hive-workspaces', 'hive-skills', 'hive-panels',
@@ -108,7 +108,7 @@ test('页脚与三部曲互链合规，且内联 SVG 未被误解析为代码块
   assert.ok(home.includes('Apache-2.0'), '缺少 Apache-2.0 说明');
   assert.ok(home.includes("location.hostname === 'www.bluexiii.com'"), '不蒜子脚本未限制生产域名');
 
-  for (const slug of ['four-repos', 'single-source']) {
+  for (const slug of ['four-repos', 'single-source', 'tuning-discipline-and-rsi']) {
     const html = readFileSync(join(DIST, 'read', slug, 'index.html'), 'utf8');
     assert.ok(!html.includes('&lt;rect'), `${slug} 内联 SVG 被误解析成代码块`);
     assert.ok(html.includes('<figure class="fde-figure">') && html.includes('</svg>'), `${slug} 缺少有效内联 SVG`);

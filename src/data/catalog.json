@@ -1,8 +1,8 @@
 {
   "siteName": "HiveFDE",
   "subtitle": "把复杂旧业务，工程化地装进 AI 工作台",
-  "version": "V1.0",
-  "reviewedOn": "2026-12-19",
+  "version": "V1.1",
+  "reviewedOn": "2026-12-20",
   "repository": "xiiiblue/fde",
   "groups": [
     {
@@ -19,9 +19,9 @@
     },
     {
       "id": "deliver",
-      "label": "可读性、验收与反模式",
-      "summary": "让一线业务员读得懂、让机器验得准，并直面真实踩过的六大工程反模式。",
-      "slugs": ["human-readable", "verification", "anti-patterns", "token-ledger"]
+      "label": "验收、调优与持续演进",
+      "summary": "让一线读得懂、让机器验得准、把准但慢贵治成又快又省，并守住调优克制与内生进化方向。",
+      "slugs": ["human-readable", "verification", "benchmark-and-tuning", "tuning-discipline-and-rsi", "anti-patterns", "token-ledger"]
     },
     {
       "id": "meta",
@@ -34,7 +34,7 @@
     {
       "slug": "overview",
       "title": "方法总览",
-      "summary": "HiveFDE 在蜂巢三部曲中的位置、五步落地蓝图与第一版适用边界。"
+      "summary": "HiveFDE 在蜂巢三部曲中的位置、六步落地与调优演进蓝图及当前适用边界。"
     },
     {
       "slug": "why-fde",
@@ -75,6 +75,16 @@
       "slug": "verification",
       "title": "分层验证与业务验收",
       "summary": "静态基线、场景化回归题库与员工端实测回读三道防线，以及如何防止应试过拟合。"
+    },
+    {
+      "slug": "benchmark-and-tuning",
+      "title": "科学评测与工程提速降本",
+      "summary": "拆掉模型通道速度红利、统一单价算总账，并用四项工程改造与四层瘦身把“准但慢贵”治成又快又省。"
+    },
+    {
+      "slug": "tuning-discipline-and-rsi",
+      "title": "调优的克制、纠偏与持续进化",
+      "summary": "复盘不死抠特例、不拆东墙补西墙、不刷分的工程大局观，看清当下 SOTA 边界与内生 RSI 演进节奏。"
     },
     {
       "slug": "anti-patterns",
