@@ -16,5 +16,11 @@
     "@tabler/icons": "3.57.0",
     "astro": "7.5.3"
   },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0",
+      "css-select": "7.0.0"
+    }
+  },
   "license": "Apache-2.0"
 }
