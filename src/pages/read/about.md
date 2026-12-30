@@ -6,7 +6,7 @@ description: 本站的公开脱敏红线、开源许可边界、四站关联与�
 
 # 脱敏边界与网站维护
 
-**HiveFDE** 是纯静态公开方法论网站，与 [ACDL](https://www.bluexiii.com/acdl/)（研发协同）、[HiveFlow](https://www.bluexiii.com/flow/)（自动化交付）和 [HiveLaunch](https://www.bluexiii.com/launch/)（多环境持续发布）共同组成蜂巢工程方法论四部曲。
+**HiveFDE** 是纯静态公开方法论网站，与 [ACDL](https://www.bluexiii.com/acdl/)（协同研发）、[HiveFlow](https://www.bluexiii.com/flow/)（自动交付）和 [HiveLaunch](https://www.bluexiii.com/launch/)（多环境持续发布）共同属于持续演进的蜂巢工程方法论系列。
 
 ## 公开脱敏红线
 

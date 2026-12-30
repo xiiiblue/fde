@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Reader.astro
 title: 方法总览
-description: HiveFDE 在蜂巢四部曲中的位置、六步业务落地与调优演进蓝图，以及当前版本适用边界。
+description: HiveFDE 在蜂巢方法论系列中的位置、六步业务落地与调优演进蓝图，以及当前版本适用边界。
 ---
 
 # 方法总览
@@ -10,7 +10,7 @@ description: HiveFDE 在蜂巢四部曲中的位置、六步业务落地与调�
 
 **HiveFDE**（Forward Deployed Engineering，前线部署工程）记录的就是这一段路的工程做法。
 
-## 它在蜂巢四部曲中的位置
+## 它在蜂巢方法论系列中的位置
 
 如果把企业级 AI 研发、交付与持续运行分成四环，它们各自解决不同的问题：
 

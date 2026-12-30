@@ -149,29 +149,29 @@ const groups = catalog.groups.map(g => ({ ...g, pages: g.slugs.map(bySlug) }));
     <section class="section" aria-labelledby="trilogy-heading">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="trilogy-heading">蜂巢工程方法论四部曲</h2>
-          <p>HiveFDE {catalog.version} 提炼自城市照明运维实践，公开案例均已脱敏。</p>
+          <h2 id="trilogy-heading">蜂巢工程方法论</h2>
+          <p>从协同研发、自动交付、业务落地到持续发布——持续演进的公开工程方法论系列，HiveFDE {catalog.version} 提炼自城市照明运维实践，案例均已脱敏。</p>
         </div>
         <div class="trilogy-grid">
           <a class="trilogy-card" href="https://www.bluexiii.com/acdl/">
-            <span class="trilogy-tag">第一环 · 造平台</span>
+            <span class="trilogy-tag">协同研发</span>
             <h3>ACDL · Agent 协同研发</h3>
-            <p>解决“怎么用 AI 规范地设计和编写软件”，建立文档优先、代码验证与人机协同的工程秩序。</p>
+            <p>围绕需求、设计、代码验证与交接，建立人和 Agent 长期协作的研发秩序。</p>
           </a>
           <a class="trilogy-card" href="https://www.bluexiii.com/flow/">
-            <span class="trilogy-tag">第二环 · 养平台</span>
+            <span class="trilogy-tag">自动交付</span>
             <h3>HiveFlow · 自动化交付</h3>
-            <p>解决“怎么让用户反馈到修复交付自动衔接”，把调查、审批、开发、验证和原群回执串成闭环。</p>
+            <p>从真实群反馈出发，把调查、审批、开发、验证和原群回执串成闭环。</p>
           </a>
           <a class="trilogy-card active" href={base + 'read/overview/'}>
-            <span class="trilogy-tag">第三环 · 啃业务（本站）</span>
-            <h3>HiveFDE · 业务落地工程</h3>
-            <p>解决“怎么把十年遗留业务装进 AI 工作台”，把零散口头经验变成可验证、可复用、可还原的工程资产。</p>
+            <span class="trilogy-tag">业务落地 · 当前站点</span>
+            <h3>HiveFDE · 前线部署工程</h3>
+            <p>把复杂老系统的真实业务带进 AI 工作台，沉淀可验证、可复用的工程资产。</p>
           </a>
           <a class="trilogy-card" href="https://www.bluexiii.com/launch/">
-            <span class="trilogy-tag">第四环 · 稳发布</span>
+            <span class="trilogy-tag">持续发布</span>
             <h3>HiveLaunch · 多环境发布</h3>
-            <p>解决“怎么让多架构构建、多环境发版与观测告警稳稳跑通”，压缩停机时间并保证断线可接手。</p>
+            <p>把代码安全、快速、可核对地送到多套异构线上，压缩停机并让 AI 断线可接手。</p>
           </a>
         </div>
       </div>

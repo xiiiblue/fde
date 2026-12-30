@@ -106,8 +106,8 @@ test('页脚与四部曲互链合规，长章速览与三级目录完整，内�
   assert.ok(home.includes('https://www.bluexiii.com/acdl/'), '缺少 ACDL 互链');
   assert.ok(home.includes('https://www.bluexiii.com/flow/'), '缺少 HiveFlow 互链');
   assert.ok(home.includes('https://www.bluexiii.com/launch/'), '缺少 HiveLaunch 互链');
-  assert.ok(home.includes('蜂巢工程方法论四部曲'), '首页缺少四部曲标题');
-  assert.ok(!home.includes('三部曲'), '首页不应残留“三部曲”旧称');
+  assert.ok(home.includes('蜂巢工程方法论'), '首页缺少方法论系列标题');
+  assert.ok(!home.includes('三部曲') && !home.includes('四部曲'), '首页不应绑死“三部曲/四部曲”数量称呼');
   assert.ok(home.includes('Apache-2.0'), '缺少 Apache-2.0 说明');
   assert.ok(home.includes("location.hostname === 'www.bluexiii.com'"), '不蒜子脚本未限制生产域名');
 

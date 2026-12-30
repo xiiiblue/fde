@@ -47,28 +47,25 @@
 }
 .section-head p { margin: 0; font-size: 15.5px; color: var(--muted); }
 
-/* Four-pillar strip */
+/* Methodology series strip */
 .trilogy-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;
 }
 .trilogy-card {
   display: flex; flex-direction: column; gap: 8px;
-  padding: 20px; border-radius: var(--radius-md);
+  padding: 20px 22px; border-radius: var(--radius-md);
   background: var(--surface); border: 1px solid var(--line);
-  color: var(--ink); transition: border-color 0.15s, background 0.15s;
+  color: var(--ink); box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, transform 0.15s;
 }
-.trilogy-card:hover { border-color: var(--line-strong); color: var(--ink); }
+.trilogy-card:hover { border-color: var(--accent-line); transform: translateY(-2px); color: var(--ink); }
 .trilogy-card.active {
-  background: var(--accent-soft); border-color: var(--accent-line);
+  background: var(--accent-soft); border-color: var(--accent);
 }
 .trilogy-tag {
-  display: inline-flex; width: fit-content;
-  font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
-  background: var(--surface-tint); color: var(--muted); border: 1px solid var(--line);
+  font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em;
 }
-.trilogy-card.active .trilogy-tag {
-  background: var(--surface); color: var(--accent); border-color: var(--accent-line);
-}
+.trilogy-card.active .trilogy-tag { color: var(--accent); }
 .trilogy-card h3 { margin: 2px 0 0; font-size: 17px; }
 .trilogy-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.65; }
 
