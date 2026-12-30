@@ -47,9 +47,9 @@
 }
 .section-head p { margin: 0; font-size: 15.5px; color: var(--muted); }
 
-/* Trilogy strip */
+/* Four-pillar strip */
 .trilogy-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
 }
 .trilogy-card {
   display: flex; flex-direction: column; gap: 8px;
@@ -176,7 +176,8 @@
 
 @media (max-width: 1000px) {
   .wide { display: none; }
-  .wt-panel, .trilogy-grid { grid-template-columns: 1fr; }
+  .wt-panel { grid-template-columns: 1fr; }
+  .trilogy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wt-tab { flex-direction: column; font-size: 14px; }
 }
 @media (max-width: 800px) {
@@ -196,7 +197,7 @@
   .wt-tab { gap: 5px; padding: 8px 0; font-size: 13px; }
   .wt-tab strong { max-width: 2em; }
   .wt-detail { padding: 16px; }
-  .compare-cards, .map-group { grid-template-columns: 1fr; }
+  .compare-cards:not([hidden]), .map-group, .trilogy-grid { grid-template-columns: 1fr; }
   .map-group { gap: 12px; padding: 18px; }
   .chapter-card { gap: 4px 10px; padding-inline: 0; }
 }

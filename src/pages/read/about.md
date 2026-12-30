@@ -1,12 +1,12 @@
 ---
 layout: ../../layouts/Reader.astro
 title: 脱敏边界与网站维护
-description: 本站的公开脱敏红线、开源许可边界、三站关联与本地验证命令。
+description: 本站的公开脱敏红线、开源许可边界、四站关联与本地验证命令。
 ---
 
 # 脱敏边界与网站维护
 
-**HiveFDE** 是纯静态公开方法论网站，与 [ACDL](https://www.bluexiii.com/acdl/)（研发协同）和 [HiveFlow](https://www.bluexiii.com/flow/)（自动化交付）组成蜂巢工程方法论三部曲。
+**HiveFDE** 是纯静态公开方法论网站，与 [ACDL](https://www.bluexiii.com/acdl/)（研发协同）、[HiveFlow](https://www.bluexiii.com/flow/)（自动化交付）和 [HiveLaunch](https://www.bluexiii.com/launch/)（多环境持续发布）共同组成蜂巢工程方法论四部曲。
 
 ## 公开脱敏红线
 

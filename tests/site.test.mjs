@@ -100,11 +100,14 @@ test('公开脱敏红线：零敏感地名、客户名、内网地址、真实�
   }
 });
 
-test('页脚与三部曲互链合规，且内联 SVG 未被误解析为代码块', () => {
+test('页脚与四部曲互链合规，长章速览与三级目录完整，内联 SVG 正常', () => {
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   assert.ok(home.includes('鲁ICP备18050487号-1'), '缺少备案号');
   assert.ok(home.includes('https://www.bluexiii.com/acdl/'), '缺少 ACDL 互链');
   assert.ok(home.includes('https://www.bluexiii.com/flow/'), '缺少 HiveFlow 互链');
+  assert.ok(home.includes('https://www.bluexiii.com/launch/'), '缺少 HiveLaunch 互链');
+  assert.ok(home.includes('蜂巢工程方法论四部曲'), '首页缺少四部曲标题');
+  assert.ok(!home.includes('三部曲'), '首页不应残留“三部曲”旧称');
   assert.ok(home.includes('Apache-2.0'), '缺少 Apache-2.0 说明');
   assert.ok(home.includes("location.hostname === 'www.bluexiii.com'"), '不蒜子脚本未限制生产域名');
 
@@ -113,4 +116,12 @@ test('页脚与三部曲互链合规，且内联 SVG 未被误解析为代码块
     assert.ok(!html.includes('&lt;rect'), `${slug} 内联 SVG 被误解析成代码块`);
     assert.ok(html.includes('<figure class="fde-figure">') && html.includes('</svg>'), `${slug} 缺少有效内联 SVG`);
   }
+
+  for (const slug of ['four-repos', 'single-source', 'benchmark-and-tuning', 'tuning-discipline-and-rsi']) {
+    const html = readFileSync(join(DIST, 'read', slug, 'index.html'), 'utf8');
+    assert.ok(html.includes('本页 1 分钟速览'), `${slug} 缺少本页 1 分钟速览`);
+  }
+
+  const rsi = readFileSync(join(DIST, 'read', 'tuning-discipline-and-rsi', 'index.html'), 'utf8');
+  assert.ok(rsi.includes('class="toc-sub"'), 'tuning-discipline-and-rsi 缺少三级目录项');
 });

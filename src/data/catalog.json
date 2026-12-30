@@ -2,7 +2,7 @@
   "siteName": "HiveFDE",
   "subtitle": "把复杂旧业务，工程化地装进 AI 工作台",
   "version": "V1.1",
-  "reviewedOn": "2026-12-20",
+  "reviewedOn": "2026-12-30",
   "repository": "xiiiblue/fde",
   "groups": [
     {
@@ -34,7 +34,7 @@
     {
       "slug": "overview",
       "title": "方法总览",
-      "summary": "HiveFDE 在蜂巢三部曲中的位置、六步落地与调优演进蓝图及当前适用边界。"
+      "summary": "HiveFDE 在蜂巢四部曲中的位置、六步落地与调优演进蓝图及当前适用边界。"
     },
     {
       "slug": "why-fde",
@@ -99,7 +99,7 @@
     {
       "slug": "about",
       "title": "脱敏边界与网站维护",
-      "summary": "本站的公开脱敏红线、开源许可边界、三站关联与本地验证命令。"
+      "summary": "本站的公开脱敏红线、开源许可边界、四站关联与本地验证命令。"
     }
   ]
 }
